@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Speech Sentiment Analyzer</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<div class="brand">VoiceSense</div>
+<button class="new-chat" type="button">New Analysis</button>
+<div class="history-title">Recent</div>
+<div class="history-item active">Audio Sentiment Session</div>
+<div class="history-item">Meeting Transcription</div>
+<div class="history-item">Voice Note Check</div>
+</aside>
+
+<main class="chat-main">
+<header class="chat-header">
+<h1>Speech to Text & Sentiment Analyzer</h1>
+<p>Upload audio and get transcription + sentiment in chat format.</p>
+</header>
+
+<section class="chat-window">
+{% if error_message %}
+<article class="msg assistant error">
+<div class="avatar">AI</div>
+<div class="bubble">
+<p>{{ error_message }}</p>
+</div>
+</article>
+{% endif %}
+
+{% if transcription %}
+<article class="msg user">
+<div class="avatar">You</div>
+<div class="bubble">
+<p>Please analyze this uploaded audio file.</p>
+</div>
+</article>
+
+<article class="msg assistant">
+<div class="avatar">AI</div>
+<div class="bubble">
+<h2>Transcription</h2>
+<p>{{ transcription }}</p>
+<div class="sentiment-row">
+<span style="color: skyblue;">Sentiment</span>
+<span class="sentiment-chip">{{ sentiment }}</span>
+</div>
+</div>
+</article>
+{% else %}
+<article class="msg assistant">
+<div class="avatar">AI</div>
+<div class="bubble">
+<p>Hi! Upload any audio and I will transcribe it, then detect the sentiment.</p>
+</div>
+</article>
+{% endif %}
+</section>
+
+<form method="POST" enctype="multipart/form-data" class="composer">
+<label class="attach" for="audio">Upload</label>
+<input id="audio" type="file" name="audio" required>
+<span id="file-name" class="file-name">No file selected</span>
+<button type="submit">Analyze</button>
+</form>
+</main>
+</div>
+
+<script>
+const audioInput = document.getElementById('audio');
+const fileName = document.getElementById('file-name');
+
+audioInput.addEventListener('change', function () {
+	if (audioInput.files.length > 0) {
+		fileName.textContent = audioInput.files[0].name;
+	} else {
+		fileName.textContent = 'No file selected';
+	}
+});
+</script>
+
+</body>
+</html>
